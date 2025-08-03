@@ -827,6 +827,11 @@
         <aside class="sidebar" id="about">
             <div class="author-section">
                 <div class="author-photo">
+                    <img src="/IMG20240808151033.jpg" alt="Susriji Mandal">
+                    <span class="placeholder-icon">
+                    </span>
+                </div>
+                <div class="author-icon">
                     <i class="fas fa-user-graduate"></i>
                 </div>
                 <h3>Susriji Mandal</h3>
@@ -879,9 +884,9 @@
                 <a href="https://medium.com/@susriji.mandal" target="_blank" title="Medium">
                     <i class="fab fa-medium"></i>
                 </a>
-                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="#" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
-                <a href="#" title="ORCID"><i class="fab fa-orcid"></i></a>
+                <a href="https://www.linkedin.com/in/susriji-mandal-356355296/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.researchgate.net/profile/Susriji-Mandal" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                <a href="https://orcid.org/my-orcid?orcid=0009-0007-7998-5744" title="ORCID"><i class="fab fa-orcid"></i></a>
             </div>
         </aside>
 
@@ -951,9 +956,10 @@
                 </ul>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <h4><a href="#contact"></a>Contact</h4>
+                <p>For inquiries, collaborations, or feedback, feel free to reach out!</p>
                 <ul class="footer-links">
-                    <li><i class="fas fa-envelope"></i> susriji@student.amity.edu</li>
+                    <li><i class="fas fa-envelope"></i>susriji.mandal@s.amity.edu</li>
                     <li><i class="fas fa-university"></i> Amity University</li>
                     <li><i class="fas fa-map-marker-alt"></i> Noida, India</li>
                 </ul>
@@ -962,9 +968,9 @@
                 <h4>Follow Me</h4>
                 <div class="social-links">
                     <a href="https://medium.com/@susriji.mandal" target="_blank" title="Medium"><i class="fab fa-medium"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
-                    <a href="#" title="ORCID"><i class="fab fa-orcid"></i></a>
+                    <a href="https://www.linkedin.com/in/susriji-mandal-356355296/" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.researchgate.net/profile/Susriji-Mandal" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                    <a href="https://orcid.org/my-orcid?orcid=0009-0007-7998-5744" title="ORCID"><i class="fab fa-orcid"></i></a>
                 </div>
             </div>
         </div>
@@ -974,86 +980,85 @@
     </footer>
 
     <!-- Scripts for interactivity -->
-    <script>
-        // Hamburger menu toggle
-        const hamburger = document.getElementById('hamburger');
-        const navMenu = document.getElementById('navMenu');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+<script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
 
-        // Dark mode toggle
-        const darkModeToggle = document.getElementById('darkModeToggle');
-        darkModeToggle.addEventListener('click', () => {
-            if (document.documentElement.getAttribute('data-theme') === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-            }
-        });
+    // Dark mode toggle (fixed to persist icon and theme correctly)
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    function updateThemeIcon() {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+    }
+    darkModeToggle.addEventListener('click', () => {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        updateThemeIcon();
+    });
+    // Ensure correct icon on page load
+    updateThemeIcon();
 
-        // Scroll to section on nav click (smooth)
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href.startsWith('#')) {
-                    e.preventDefault();
+    // Scroll to section on nav click (smooth and supports #contact)
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                // Special case: contact, scroll to footer
+                if (href === "#contact") {
+                    document.querySelector('footer').scrollIntoView({behavior: 'smooth'});
+                } else {
                     const section = document.querySelector(href);
                     if (section) {
                         section.scrollIntoView({behavior: 'smooth'});
-                        if (window.innerWidth <= 768) {
-                            hamburger.classList.remove('active');
-                            navMenu.classList.remove('active');
-                        }
                     }
                 }
-            });
+                if (window.innerWidth <= 768) {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            }
         });
+    });
 
-        // Placeholder: Fetch Medium posts and update UI
-        // (You can use Medium's RSS feed and convert to JSON - this is just a placeholder for demonstration)
-    <!-- Place this script block at the end of your <body> section, before </body> -->
-<script>
+    // --- MEDIUM POSTS SECTION ---
     // Your Medium username
     const mediumUsername = "susriji.mandal";
-    // Construct the Medium RSS feed URL
     const mediumFeedUrl = `https://medium.com/feed/@${mediumUsername}`;
-    // Use rss2json to convert RSS to JSON (free for basic use)
     const rss2jsonUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(mediumFeedUrl)}`;
 
     function fetchMediumPosts() {
         const loadingSpinner = document.getElementById('loadingSpinner');
         const blogPosts = document.getElementById('blogPosts');
         const recentPostsList = document.getElementById('recentPostsList');
-
-        // Show loading spinner
         loadingSpinner.style.display = 'flex';
-
         fetch(rss2jsonUrl)
             .then(response => response.json())
             .then(data => {
                 loadingSpinner.style.display = 'none';
-                if(data.status !== "ok") throw new Error("Could not fetch Medium posts");
-
-                // Prepare posts
+                if (data.status !== "ok") throw new Error("Could not fetch Medium posts");
                 const posts = data.items.map(item => ({
                     title: item.title,
                     link: item.link,
-                    category: item.categories[0] || "Uncategorized",
+                    category: (item.categories && item.categories[0]) ? item.categories[0] : "Uncategorized",
                     date: item.pubDate.split(' ')[0],
                     excerpt: item.description.replace(/<[^>]+>/g, '').slice(0, 150) + "...",
                     image: item.thumbnail || "",
                 }));
-
-                // Update stats
                 document.getElementById('totalArticles').textContent = posts.length;
                 const daysAgo = Math.floor((new Date() - new Date(posts[0].date)) / (1000 * 60 * 60 * 24));
                 document.getElementById('lastUpdated').textContent = daysAgo;
-
-                // Recent posts sidebar
                 recentPostsList.innerHTML = `
                     <h4><i class="fas fa-clock"></i> Recent Posts</h4>
                     ${posts.slice(0, 4).map(post => `
@@ -1062,8 +1067,6 @@
                         </div>
                     `).join('')}
                 `;
-
-                // Blog posts main section
                 const postsHtml = posts.map(post => `
                     <div class="blog-post" data-category="${post.category.toLowerCase()}">
                         <div class="post-image ${post.image ? 'has-thumbnail' : ''}" style="${post.image ? `background-image:url('${post.image}')` : ''}">
@@ -1082,133 +1085,58 @@
                         </div>
                     </div>
                 `).join('');
-                // Remove any previous posts
                 blogPosts.querySelectorAll('.blog-post').forEach(e => e.remove());
                 blogPosts.innerHTML += postsHtml;
             })
             .catch(err => {
                 loadingSpinner.style.display = 'none';
-                blogPosts.innerHTML += `<div class="error-message">Failed to fetch Medium posts. Please try again later.</div>`;
+                document.getElementById('blogPosts').innerHTML += `<div class="error-message">Failed to fetch Medium posts. Please try again later.</div>`;
             });
     }
+    fetchMediumPosts();
 
-     fetchMediumPosts();
-
-        function fetchMediumPosts() {
-            const loadingSpinner = document.getElementById('loadingSpinner');
-            const blogPosts = document.getElementById('blogPosts');
-            const recentPostsList = document.getElementById('recentPostsList');
-
-            // Show loading spinner
-            loadingSpinner.style.display = 'flex';
-
-            fetch(rss2jsonUrl)
-                .then(response => response.json())
-                .then(data => {
-                    loadingSpinner.style.display = 'none';
-                    if(data.status !== "ok") throw new Error("Could not fetch Medium posts");
-
-                    // Prepare posts
-                    const posts = data.items.map(item => ({
-                        title: item.title,
-                        link: item.link,
-                        category: item.categories[0] || "Uncategorized",
-                        date: item.pubDate.split(' ')[0],
-                        excerpt: item.description.replace(/<[^>]+>/g, '').slice(0, 150) + "...",
-                        image: item.thumbnail || "",
-                    }));
-
-                    // Update stats
-                    document.getElementById('totalArticles').textContent = posts.length;
-                    const daysAgo = Math.floor((new Date() - new Date(posts[0].date)) / (1000 * 60 * 60 * 24));
-                    document.getElementById('lastUpdated').textContent = daysAgo;
-
-                    // Recent posts sidebar
-                    recentPostsList.innerHTML = `
-                        <h4><i class="fas fa-clock"></i> Recent Posts</h4>
-                        ${posts.slice(0, 4).map(post => `
-                            <div class="recent-post" onclick="window.open('${post.link}','_blank')">
-                                ${post.title}
-                            </div>
-                        `).join('')}
-                    `;
-
-                    // Blog posts main section
-                    const postsHtml = posts.map(post => `
-                        <div class="blog-post" data-category="${post.category.toLowerCase()}">
-                            <div class="post-image ${post.image ? 'has-thumbnail' : ''}" style="${post.image ? `background-image:url('${post.image}')` : ''}">
-                                ${post.image ? '' : '<i class="fas fa-microscope placeholder-icon"></i>'}
-                            </div>
-                            <div class="post-content">
-                                <div class="post-meta">
-                                    <span class="post-category">${post.category}</span>
-                                    <span>${new Date(post.date).toLocaleDateString()}</span>
-                                </div>
-                                <div class="post-title">${post.title}</div>
-                                <div class="post-excerpt">${post.excerpt}</div>
-                                <a href="${post.link}" target="_blank" class="post-read-more">
-                                    Read More <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-                    `).join('');
-                    // Remove any previous posts
-                    blogPosts.querySelectorAll('.blog-post').forEach(e => e.remove());
-                    blogPosts.innerHTML += postsHtml;
-                })
-                .catch(err => {
-                    loadingSpinner.style.display = 'none';
-                    blogPosts.innerHTML += `<div class="error-message">Failed to fetch Medium posts. Please try again later.</div>`;
-                });
-        }
-        fetchMediumPosts();
-        
-
-        // Category filter
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                const category = this.getAttribute('data-category');
-                document.querySelectorAll('.blog-post').forEach(post => {
-                    if (category === 'all' || post.getAttribute('data-category') === category) {
-                        post.classList.remove('hidden');
-                    } else {
-                        post.classList.add('hidden');
-                    }
-                });
-            });
-        });
-
-        // Search filter
-        document.getElementById('searchBar').addEventListener('input', function() {
-            const query = this.value.toLowerCase();
+    // Category filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            const category = this.getAttribute('data-category');
             document.querySelectorAll('.blog-post').forEach(post => {
-                const text = post.textContent.toLowerCase();
-                if (text.includes(query)) {
+                if (category === 'all' || post.getAttribute('data-category') === category) {
                     post.classList.remove('hidden');
                 } else {
                     post.classList.add('hidden');
                 }
             });
         });
+    });
 
-        // Refresh articles
-        document.getElementById('refreshBtn').addEventListener('click', function() {
-            document.getElementById('loadingSpinner').style.display = 'flex';
-            setTimeout(() => {
-                document.getElementById('loadingSpinner').style.display = 'none';
-            }, 800);
-            // For actual use, call fetchMediumPosts() again
+    // Search filter
+    document.getElementById('searchBar').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        document.querySelectorAll('.blog-post').forEach(post => {
+            const text = post.textContent.toLowerCase();
+            if (text.includes(query)) {
+                post.classList.remove('hidden');
+            } else {
+                post.classList.add('hidden');
+            }
         });
+    });
 
-        // Newsletter form submission
-        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = this.querySelector('.newsletter-input').value;
-            this.reset();
-            alert('Thank you for subscribing! You will receive updates on new articles.');
-        });
+    // Refresh articles
+    document.getElementById('refreshBtn').addEventListener('click', function() {
+        document.getElementById('loadingSpinner').style.display = 'flex';
+        fetchMediumPosts();
+    });
+
+    // Newsletter form submission
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('.newsletter-input').value;
+        this.reset();
+        alert('Thank you for subscribing! You will receive updates on new articles.');
+    });
     </script>
 </body>
 </html>
